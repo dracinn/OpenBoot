@@ -10,10 +10,10 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 |---|---|---|---|---|
 | J3-001 | Research an entitled raw-ADT capture method for J313 | — | research | OpenBoot has no supported unknown-Mac export path. |
 | J3-002 | Capture private raw J313 ADT | J3-001, owner approval | not started | Raw output must stay outside git. |
-| J3-003 | Sanitize, verify, check and audit ADT | J3-002 | not started | Use `tools/adtsan`; keep manifest but no secrets. |
-| J3-004 | Write initial `devices/t8103/j313.toml` | J3-003 | not started | Tier `experimental`; only evidenced values. |
-| J3-005 | Produce analyzer fixture `analysis.txt` | J3-003, J3-004 | not started | Must pass devgen/fixture checks. |
-| J3-006 | Inventory host macOS/boot/Recovery/disk state | owner approval for commands | research | macOS 27.3 build 26C60 already observed; exact boot/Recovery versions still need capture. |
+| J3-003 | Sanitize, verify, check and audit ADT | J3-002 | research | Provisional IORegistry reconstruction passed adtsan; true raw ADT still pending. |
+| J3-004 | Write initial `devices/t8103/j313.toml` | J3-003 | host-tested | Experimental descriptor exists using live chip `0x8103` and board `0x26`; no hardware support claimed. |
+| J3-005 | Produce analyzer fixture `analysis.txt` | J3-003, J3-004 | host-tested | Fixture exists and passes fixture check; provenance is IORegistry reconstruction, not raw ADT. |
+| J3-006 | Inventory host macOS/boot/Recovery/disk state | owner approval for commands | in progress | macOS/firmware/SIP/memory/APFS captured read-only; paired Recovery version and exact LBA geometry remain. |
 
 ## M1 — debuggable minimal OpenBoot boot
 
@@ -64,13 +64,15 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 | ID | Task | Depends on | Status | Evidence/notes |
 |---|---|---|---|---|
 | J3-035 | Build host machine/disk/ISO inspector | — | research | Read-only; validates model, macOS, disk, ISO and free space. |
-| J3-036 | Implement Windows ARM64 ISO verification | J3-035 | not started | Check boot and install image contents, not filename. |
+| J3-036 | Implement Windows ARM64 ISO verification | J3-035 | in progress | Public-release 25H2 `26200.10248` arm64 download selected/acquiring; verification not done. |
 | J3-037 | Implement dry-run internal disk planner | J3-035 | not started | Emits exact plan and refusals; no mutation. |
 | J3-038 | Implement Aurora-style 27.2 stub planner | J3-037 | research | Pinned 26B123 restore image; validate boot/Recovery floors. |
 | J3-039 | Implement stub population/validation | J3-038 | not started | System/Data/Preboot/Recovery and owner metadata. |
 | J3-040 | Document and rehearse paired-1TR enrollment procedure | J3-039 | not started | Includes rollback/default restoration. |
 | J3-041 | Hardware-test no-write object enrollment | J3-017, J3-040, explicit approval | not started | Boot-policy operation; pre-register experiment. |
 | J3-067 | Measure exact 27.2 `26B123` temporary staging requirement | J3-035 | research | Must be planner-derived; do not hardcode examples from other macOS versions. |
+| J3-068 | Implement/test reproducible IORegistry-to-ADT evidence exporter | J3-006 | research | Current converter is a private proof-of-concept; output is semantic evidence, not raw ADT. |
+| J3-069 | Replace provisional reconstructed fixture with raw runtime ADT | J3-002, J3-003 | not started | Preserve provenance and rerun analyzer/fixture checks. |
 
 ## M6 — write window and release object
 

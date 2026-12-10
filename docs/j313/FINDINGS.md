@@ -2,6 +2,21 @@
 
 Newest first. Every entry names evidence and confidence. `Host` means source, static inspection or host-test evidence only. `Hardware` means observed on a physical machine. Do not upgrade a host finding to hardware support.
 
+## 2026-12-10 — read-only host and ADT evidence
+
+- Hardware: macOS reports MacBookAir10,1, Apple M1, 8 cores (4 performance/4 efficiency), 8 GiB RAM, macOS 27.3 build 26C60, system firmware `20457.61.4`, SIP enabled. Evidence: read-only `sw_vers`, `sysctl`, `system_profiler` output. Confidence: high.
+- Hardware: live IODeviceTree `/chosen` evidence gives chip id `0x8103`, board id `0x26`, DRAM base `0x800000000` and DRAM size `0x200000000` (8 GiB). Evidence: read-only `ioreg -a -l -w0 -p IODeviceTree` capture. Confidence: high for these values.
+- Hardware: internal disk0 is 251.0 GB with a 524.3 MB Apple_APFS_ISC partition, a 185.0 GB main APFS physical store, about 60.1 GB unallocated, then a 5.4 GB Apple_APFS_Recovery partition. Evidence: read-only `diskutil list`. Confidence: high for decimal GB layout; exact LBA geometry still unknown.
+- Hardware: the main APFS container has `49,295,327,232` bytes unallocated (49.3 GB decimal, about 45.9 GiB); root/Data report 49 GB decimal / 46 GiB available. Evidence: read-only `diskutil apfs list` and `df -H/-h`. Confidence: high point-in-time.
+- Host: the mounted Recovery boot object contains a `devicetree.img4` whose IM4P tag is `dtre` and whose payload parses as an ADT-shaped tree. Evidence: local extraction using public IMG4 parsing logic; hashes retained privately. Confidence: high.
+- Host: that Recovery device-tree payload is a static signed template, not sufficient live descriptor evidence: `/chosen/chip-id`, `/chosen/board-id`, DRAM sizing and per-unit fields are zeroed. Evidence: private parsed inspection; values not committed. Confidence: high.
+- Host: a private proof-of-concept reconstructed an ADT-shaped semantic tree from the live IORegistry capture. It preserves byte-valued properties, omits IORegistry metadata and obvious driver-inserted leaves, and is not a byte-for-byte raw ADT. Evidence: private reconstruction script and hash log. Confidence: high about provenance, limited about completeness.
+- Host: the reconstructed tree passed `tools/adtsan` sanitize, verify, check and audit after a reviewed benign-collision list. No raw tree, serial, key, MAC, nonce or per-unit value was committed. Evidence: adtsan command results. Confidence: high within the allowlist model.
+- Host: OpenBoot's host analyzer accepts the sanitized reconstructed fixture: chip `0x8103`, board `0x26`, `needed blocks: OK`; summary `known 35, version-mismatch 3, no driver 180 (dropped 90)`. Evidence: `tests/dbg_host/build/devanalyze`. Confidence: high as static analysis only; no hardware works because of this.
+- Host: analyzer rows confirm J313 boot-relevant hardware including `sart-ans`, `usb-drd,t8103`, SPI3 HID, BCM4378 PCIe wireless/Bluetooth, APCIE/PCIeC blocks and T8103 display/USB-C plumbing. Evidence: generated `devices/t8103/j313/analysis.txt`. Confidence: high for device-tree presence only.
+- Host: `openboot/src/types.h` did not compile for host tools on macOS because its typedefs conflicted with platform `uintptr_t`, `ptrdiff_t` and `ssize_t` types. Evidence: host compiler errors; fixed with compiler platform typedefs after owner approval. Confidence: high.
+- Host: OpenBoot host shell scripts currently have path-with-spaces portability problems. Evidence: `check_devanalyze.sh` fails when the repository is reached through a path containing spaces. Confidence: high; no fix yet.
+
 ## 2026-12-09 — initial research baseline
 
 ### OpenBoot state

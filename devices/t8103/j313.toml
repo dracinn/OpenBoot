@@ -1,0 +1,10 @@
+# MacBookAir10,1 (J313), M1. T8103. Experimental; not hardware-verified with OpenBoot.
+[device]
+name = "MacBookAir10,1 (J313)"
+soc = "t8103"
+tier = "experimental"
+chip_ids = [0x8103]
+board_ids = [0x26]
+
+[quirks]
+names = []

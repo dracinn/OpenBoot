@@ -1,6 +1,6 @@
 # J313 bring-up progress
 
-Last updated: 2026-12-09.
+Last updated: 2026-12-10.
 
 Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested`, `hardware-tested`, `done`.
 
@@ -8,61 +8,67 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 
 - Model: MacBook Air M1 2020, `MacBookAir10,1`.
 - Board/SoC target: `j313` / `T8103`.
-- Memory: 8 GiB.
-- Observed macOS: 27.3 build 26C60.
-- Initially observed free space: about 53 GB, with the exact unit and measurement source uncertain; currently treated as insufficient until remeasured.
-- Windows ARM64 ISO: not yet supplied/verified in this workflow.
+- Memory: 8 GiB; live IODeviceTree evidence says DRAM base `0x800000000`, size `0x200000000`.
+- CPU: Apple M1, 8 cores (4 performance and 4 efficiency).
+- Observed macOS: 27.3 build 26C60; system firmware version `20457.61.4`; SIP enabled.
+- Measured free space: APFS container `49,295,327,232` bytes free (49.3 GB decimal, about 45.9 GiB); root/Data volume reports 49 GB decimal / 46 GiB available.
+- Internal disk shape: 251.0 GB disk; 185.0 GB main APFS physical store; about 60.1 GB unallocated between that store and the 5.4 GB Apple Recovery partition. Exact LBA geometry is still not captured.
+- Windows ARM64 ISO: UUP dump public-release download selected and acquisition started; not yet present or verified.
 
 ## Current state
 
 - No hardware changes have been made.
 - No disk/NVRAM/boot-policy/Recovery actions have been performed.
-- No OpenBoot J313 code exists yet.
-- Fork-local documentation exists under `docs/j313/`.
+- No write-capable OpenBoot object exists.
+- An experimental J313 descriptor and provisional sanitized analyzer fixture exist, but they are not hardware proof.
+- The fixture is a live-IORegistry semantic reconstruction, not a byte-for-byte raw runtime ADT.
 - The design target is internal Windows, not external-OS Windows.
 
 ## Status dashboard
 
 | Area | Status | Current blocker or next evidence |
 |---|---|---|
-| Fork-local documentation | in progress | Initial documentation set written; needs review, commit and continuous updates. |
-| Device descriptor | not started | Needs sanitized ADT and board/chip evidence. |
-| Raw ADT capture | blocked | OpenBoot has no supported unknown-Mac export path yet. |
-| Host machine inventory | research | macOS version known; boot/Recovery versions and disk state still need exact capture. |
+| Fork-local documentation | in progress | Documentation is being kept current; common per-board rule added. |
+| Device descriptor | host-tested | `devices/t8103/j313.toml` passes devgen; tier is `experimental`; no hardware support claimed. |
+| Raw ADT capture | research | Provisional IORegistry reconstruction exists; true raw runtime ADT capture still needed. |
+| Host machine inventory | in progress | macOS, firmware, SIP, memory, disk and APFS state captured read-only; exact paired Recovery version and LBA geometry remain. |
 | Debug transport | research | Must be solved before risky EL2/storage tests. |
-| macOS stub installer design | research | Aurora synthesized-stub model identified; not implemented here. |
+| macOS stub installer design | research | Aurora synthesized-stub model identified; exact 26B123 staging requirement not measured. |
 | EL2/CPU/AIC boot | not started | Inherited fragments exist but are not integrated support. |
 | Display | not started | T8103 DCP/framebuffer validation required. |
-| SPI keyboard/trackpad | not started | M5 input model is not applicable. |
-| USB/xHCI | not started | Needed for installation media and fallback input. |
+| SPI keyboard/trackpad | not started | Analyzer confirms SPI3 HID path is present but has no OpenBoot binding yet. |
+| USB/xHCI | not started | Analyzer confirms `usb-drd,t8103` nodes; no OpenBoot J313 USB validation yet. |
 | UEFI handoff/ACPI | not started | M5 assumptions must be removed or parameterized. |
-| ANS/NVMe read-only | not started | First storage milestone; strictly no writes. |
+| ANS/NVMe read-only | not started | Analyzer sees `sart-ans`/`ans`; first storage milestone remains strictly read-only. |
 | Internal write window | blocked | Depends on read-only storage and exact GPT/window evidence. |
 | Windows boot drivers | research | Aurora/Glass are references; no OpenBoot J313 drivers yet. |
 | Firmware extraction | research | Needs J313 SPI/BCM4378 inventory, not M5 N1 assumptions. |
+| Windows ISO | in progress | UUP public release 25H2 `26200.10248` arm64 en-us Home/Pro selected; download/conversion not yet complete or verified. |
 
 ## Immediate next actions
 
-1. Research candidate raw-ADT capture methods and record the evidence needed for each (`J3-001`).
-2. Capture exact host boot firmware, Recovery and disk inventory without mutating anything (`J3-006`).
-3. Measure the exact macOS 27.2 `26B123` staging requirement without mutating the disk (`J3-067`).
+1. Finish and verify the Windows ARM64 ISO acquisition (`J3-036`).
+2. Turn the private IORegistry reconstruction proof-of-concept into a reviewed, tested, reproducible host tool or document why it is not commit-worthy (`J3-068`).
+3. Capture exact GPT/LBA geometry read-only and measure the macOS 27.2 `26B123` staging requirement (`J3-006`, `J3-067`).
 4. Decide the first debug-transport experiment (`J3-010`).
 5. Design the smallest no-write diagnostic boot image (`J3-017`).
 
 ## Decisions recorded
 
 - The current target is Windows on internal NVMe.
+- The first Windows image should be the latest UUP-dump public-release ARM64 build, not the experimental 26H1 branch: Windows 11 25H2 `26200.10248`, en-us, Home/Pro.
 - The macOS bootstrap should follow Aurora's synthesized 6.0 GB-decimal (about 5.6 GiB) macOS 27.2 `26B123` stub model rather than `asr` replication.
 - The main macOS installation's boot policy must not be weakened.
 - Initial object-format hypothesis is OpenBoot's existing raw-object path; Mach-O wrapping is an open comparison, not a decision.
 - Writes remain forbidden until read-only storage and window-refusal evidence exist.
 - Windows Setup must use pre-created ESP/MSR/Basic Data/WinRE partitions; GPT writes remain refused.
+- RecoveryOS or a minimal Linux environment may be used for research if needed, but every reboot, boot-policy, disk, NVRAM or enrollment step still needs explicit per-step approval.
 
 ## Current blockers
 
-1. No raw J313 ADT capture method.
+1. No true raw runtime J313 ADT capture method.
 2. No debug transport.
 3. No integrated J313 boot/UEFI/ANS support.
-4. Windows ARM64 ISO not yet supplied.
-5. Free space likely insufficient for internal installation.
+4. Windows ARM64 ISO not yet downloaded and verified.
+5. Free space is tight for a comfortable internal installation even though a 60.1 GB unallocated gap exists.
 6. Exact external input/installation-media hardware not yet inventoried.
