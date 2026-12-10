@@ -19,8 +19,8 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 
 | ID | Task | Depends on | Status | Evidence/notes |
 |---|---|---|---|---|
-| J3-010 | Evaluate J313 debug transports | J3-005 | research | Must precede risky EL2/storage tests. |
-| J3-011 | Implement or adapt host log capture | J3-010 | not started | No hardware run until rollback/log plan exists. |
+| J3-010 | Evaluate J313 debug transports | J3-005 | host-tested | `DEBUG-TRANSPORT.md` selects plain-USB OBLink on `usb-drd0`/left-back USB-C and forbids VDM/HPM writes in the first run; hardware proof pending. |
+| J3-011 | Implement or adapt host log capture | J3-010 | research | OBLink host tooling exists and passed its fake-device suite; J313-specific capture/runbook still needed. |
 | J3-012 | Implement/verify 8 GiB memory-layout derivation | J3-005 | not started | No hardcoded M5 layout. |
 | J3-013 | Validate EL2 exception/MMU/cache foundation | J3-012 | not started | First hardware target is diagnostic logging. |
 | J3-014 | Validate Firestorm/Icestorm CPU initialization | J3-013 | not started | Use ADT topology and existing T8103 fragments as references. |

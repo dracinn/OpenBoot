@@ -17,7 +17,9 @@ Read these in order at session start:
 5. `HARDWARE.md` — subsystem-by-subsystem bring-up requirements.
 6. `INSTALLER.md` — macOS stub, enrollment, disk and write-window design.
 7. `EXPERIMENTS.md` — mandatory hardware-experiment ledger rules and template.
-8. `REFERENCES.md` — external reference map.
+8. `DEBUG-TRANSPORT.md` — OBLink/debug-port evaluation and first-experiment boundaries.
+9. `MINIMAL-DIAGNOSTIC.md` — first no-write diagnostic-image scope and host-validation gate.
+10. `REFERENCES.md` — external reference map.
 
 Update `PROGRESS.md`, `TASKS.md` and `FINDINGS.md` whenever work changes state. Update `EXPERIMENTS.md` before and after every hardware run. Update this file when the workflow itself changes.
 
@@ -73,4 +75,4 @@ OpenBoot requires a human submitter's sign-off. An AI tool must not add a sign-o
 
 ## Fresh-session order
 
-Before making any change, read `AI-HANDOFF.md` first, then this file, then `PROGRESS.md`, `FINDINGS.md`, `TASKS.md`, `OPENBOOT-FUNCTIONS.md`, `INSTALLER.md` and `UUP-BUILD-SYSTEM.md`. Update `AI-HANDOFF.md` whenever active artifacts, pipelines or next actions change.
+Before making any change, read `AI-HANDOFF.md` first, then this file, then `PROGRESS.md`, `FINDINGS.md`, `TASKS.md`, `OPENBOOT-FUNCTIONS.md`, `INSTALLER.md`, `UUP-BUILD-SYSTEM.md`, `DEBUG-TRANSPORT.md` and `MINIMAL-DIAGNOSTIC.md`. Update `AI-HANDOFF.md` whenever active artifacts, pipelines or next actions change.

@@ -1,6 +1,6 @@
 # AI handoff — read this first
 
-This file is the minimum context needed for a fresh AI session to continue the J313/Windows work safely. Read `AGENTS.md`, `README.md`, `PROGRESS.md`, `TASKS.md`, `FINDINGS.md`, `EXPERIMENTS.md`, `INSTALLER.md`, `OPENBOOT-FUNCTIONS.md`, `UUP-BUILD-SYSTEM.md`, `AURORA-WINDOWS-BRINGUP.md` and `AIC1-BACKEND-AUDIT.md` before acting.
+This file is the minimum context needed for a fresh AI session to continue the J313/Windows work safely. Read `AGENTS.md`, `README.md`, `PROGRESS.md`, `TASKS.md`, `FINDINGS.md`, `EXPERIMENTS.md`, `INSTALLER.md`, `OPENBOOT-FUNCTIONS.md`, `UUP-BUILD-SYSTEM.md`, `AURORA-WINDOWS-BRINGUP.md`, `AIC1-BACKEND-AUDIT.md`, `DEBUG-TRANSPORT.md` and `MINIMAL-DIAGNOSTIC.md` before acting.
 
 ## Non-negotiable safety constraints
 
@@ -37,7 +37,7 @@ Important local artifacts:
 - The current `devices/t8103/j313/adt.bin` fixture is a sanitized ADT-shaped IORegistry reconstruction, not raw runtime ADT.
 - Analyzer evidence sees expected chip/board/DRAM and key hardware blocks, but that is static evidence only.
 - A generic macOS host no-write `openboot.bin` now builds reproducibly after a narrow checker whitespace fix. It is not a J313-specific diagnostic image and not hardware evidence. The canonical committed-source artifact at `de2143b` has SHA-256 `0f423b5434c54ab78bb396c292fbd7fadf14ffe071cbf7c21037ae553fddcb99` for `openboot.bin`.
-- The first hardware experiment should be a no-write diagnostic boot with OBLink logging, not storage.
+- The first hardware experiment should be a no-write diagnostic boot with OBLink logging, not storage. The host/source evaluation selects plain-USB OBLink on `usb-drd0`/left-back USB-C; see `DEBUG-TRANSPORT.md`.
 
 ### Windows ISO pipeline
 
@@ -69,7 +69,7 @@ The EvoX/Android private repositories were cloned locally and mined before any p
 2. Use the canonical no-write artifact only as a host-build baseline; do not use it for enrollment or hardware boot without a pre-registered experiment.
 3. Design the J313-specific minimal diagnostic image (`J3-017`) rather than treating the generic artifact as board support.
 4. Choose and document an entitled raw runtime ADT capture method; the current fixture is only a sanitized IORegistry reconstruction.
-5. Design the OBLink debug-transport experiment before any risky boot test.
+5. Implement only the narrow diagnostic profile defined in `MINIMAL-DIAGNOSTIC.md`; then stop for review before enrollment or hardware use.
 6. Continue installer planning in `OpenBoot-Installer`; do not perform physical mutation.
 7. Keep the UUP production implementation in `uup-media-creation-tool`, especially `docs/BUILD-28000.3779-HANDOFF.md` and `docs/IMPLEMENTATION-PLAN.md`.
 8. Resolve the new interrupt-architecture and Windows-kernel compatibility gates documented in `AURORA-WINDOWS-BRINGUP.md` before any Windows kernel handoff.

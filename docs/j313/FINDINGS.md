@@ -16,6 +16,20 @@ Newest first. Every entry names evidence and confidence. `Host` means source, st
 - Host: Glass uses dynamic `ntoskrnl` resolution for AicHal because the native-AIC handoff patches kernel interrupt-registration internals. Documented resolver acceptance covers 26200-series kernels, not the newly built 28000.3779 ISO. Evidence: `Glass/docs/native-aic-kernel-resolution.md`. Confidence: high. Consequence: 28000.3779 compatibility is an explicit pre-hardware gate.
 - Host: detailed comparison and revised bring-up gates are recorded in `AURORA-WINDOWS-BRINGUP.md`. Confidence: high as analysis, not hardware evidence.
 
+
+
+## 2026-12-10 — Minimal diagnostic-image scope defined
+
+- Host: the first J313 object must stop after memory/ADT/exception/watchdog/PMGR/hpm0-read/`usb-drd0`/OBLink-hold/monitor startup. NVMe/ANS, UEFI launch, boot-policy execution, HPM writes, native KIS, display power control, USB host/xHCI, PCIe/Wi-Fi, GPU, SEP, cpufreq changes, push and sideload are outside D0. Evidence: `MINIMAL-DIAGNOSTIC.md`. Confidence: high as a safety design; implementation absent.
+- Host: the existing generic artifact is not suitable as the first hardware object because its broad startup path proceeds through display, firmware staging, SEP, UI, USB host and menu logic without a J313 diagnostic ordering guard. Evidence: `MINIMAL-DIAGNOSTIC.md` and `openboot/src/main.c`. Confidence: high.
+
+## 2026-12-10 — J313 debug-transport evaluation
+
+- Host: the reconstructed J313 fixture contains the full first OBLink chain: `hpm0` (`usbc,cd3217`), `usb-drd0` (`usb-drd,t8103`), `atc-phy0` (`atc-phy,t8103`), `dart-usb0` (`dart,t8020`) and `mapper-usb0`. Evidence: direct parsed inspection recorded in `DEBUG-TRANSPORT.md`. Confidence: high as fixture evidence; raw ADT confirmation remains pending.
+- Host: public Mu/Linux device-tree evidence labels `hpm0`/`typec0` as the left-back USB-C port and Aura treats `hpm0` as the DFU/debug port. Evidence: `t8103-j313.dts`, `t8103-jxxx.dtsi` and Aura source. Confidence: high as reference evidence, not hardware proof.
+- Host: plain-USB OBLink on `usb-drd0` is the selected first transport. The first experiment forbids VDM/debugusb routing, HPM arming, HPM role-fix writes, image push and sideload. Evidence: `DEBUG-TRANSPORT.md`. Confidence: high as a design decision; no hardware validation yet.
+- Host: the OBLink fake-device host suite passed: 73 tests. Evidence: `python3 -m pytest -q tests/oblink_host`. Confidence: high for host protocol/tooling only.
+
 ## 2026-12-10 — macOS no-write host build repaired
 
 - Host: the macOS no-write build failure was reproduced exactly. `llvm-nm` and `llvm-objdump` were installed under Homebrew's LLVM prefix but were not on the default `PATH`; after adding that prefix, the linked ELF was deleted because `wc -l` emitted leading whitespace and the checker compared the string `       1` with `1`. Evidence: failing build log and `tests/dbg_host/check_nvme_nowrite.sh`. Confidence: high.

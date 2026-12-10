@@ -32,7 +32,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 | Device descriptor | host-tested | `devices/t8103/j313.toml` passes devgen; tier is `experimental`; no hardware support claimed. |
 | Raw ADT capture | research | Provisional IORegistry reconstruction exists; true raw runtime ADT capture still needed. |
 | Host machine inventory | in progress | macOS, firmware, SIP, memory, disk and APFS state captured read-only; exact paired Recovery version and LBA geometry remain. |
-| Debug transport | research | Must be solved before risky EL2/storage tests. |
+| Debug transport | host-tested | OBLink on `usb-drd0`/left-back USB-C selected and documented in `DEBUG-TRANSPORT.md`; hardware proof pending enrollment/first boot. |
 | macOS stub installer design | research | Aurora synthesized-stub model identified; exact 26B123 staging requirement not measured. |
 | EL2/CPU/AIC boot | not started | Inherited fragments exist but are not integrated support. |
 | Display | not started | T8103 DCP/framebuffer validation required. |
@@ -56,7 +56,7 @@ Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture 
 2. Turn the private IORegistry reconstruction proof-of-concept into a reviewed, tested, reproducible host tool or document why it is not commit-worthy (`J3-068`).
 3. Capture exact GPT/LBA geometry read-only and measure the macOS 27.2 `26B123` staging requirement (`J3-006`, `J3-067`).
 4. Use the canonical no-write host artifact as the baseline for the J313-specific minimal diagnostic design; do not treat it as board support.
-5. Decide the first debug-transport experiment (`J3-010`).
+5. Implement the narrow D0 diagnostic profile defined in `MINIMAL-DIAGNOSTIC.md` (`J3-017`) and stop before enrollment/hardware use.
 6. Design the smallest no-write diagnostic boot image (`J3-017`).
 7. Audit the new Aurora J313 native-AIC/SW-vEL2 evidence and test 28000.3779 kernel compatibility before Windows handoff (`AURORA-WINDOWS-BRINGUP.md`).
 
@@ -74,7 +74,7 @@ Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture 
 ## Current blockers
 
 1. No true raw runtime J313 ADT capture method.
-2. No debug transport.
+2. No hardware-proven debug transport.
 3. No integrated J313 boot/UEFI/ANS support.
 4. Windows ISO bootability not yet smoke-tested.
 5. Free space is tight for a comfortable internal installation even though a 60.1 GB unallocated gap exists.

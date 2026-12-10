@@ -104,8 +104,8 @@ The correct hardware bring-up order is:
 The major current blockers are:
 
 - no raw runtime ADT capture; current fixture is a sanitized IORegistry reconstruction, not byte-for-byte ADT;
-- OpenBoot host build reaches C/Rust compilation but is blocked by a macOS portability bug in `tests/dbg_host/check_nvme_nowrite.sh` involving whitespace from `wc -l`;
-- no OBLink hardware test has been designed or run;
+- the macOS no-write host build now produces a reproducible canonical artifact, but it is not a J313 diagnostic image;
+- the OBLink first-transport design is documented, but no OBLink hardware test has been run;
 - no hardware boot experiment has been performed;
 - no tested installer planner exists;
 - Windows ARM64 ISO build is still being validated.
