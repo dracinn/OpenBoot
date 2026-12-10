@@ -152,7 +152,7 @@ bool (*uartproxy_idle)(void);
 
 int uartproxy_run(struct uartproxy_msg_start *start)
 {
-    int ret;
+    int ret = 0;
     int running = 1;
     size_t bytes;
     u64 checksum_val;
@@ -246,6 +246,11 @@ int uartproxy_run(struct uartproxy_msg_start *start)
 
         uartproxy_iodev = iodev;
 
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+        /* The diagnostic hold needs only the CDC bus reset/DTR evidence. Its proxy is not an execution or memory-access
+         * channel: even REQ_NOP is refused so no proxy opcode, MEMREAD/MEMWRITE or boot request can become a back door. */
+        reply.status = ST_BADCMD;
+#else
         switch (request.type) {
             case REQ_NOP:
                 enabled_features = request.features & PROXY_FEAT_ALL;
@@ -314,6 +319,7 @@ int uartproxy_run(struct uartproxy_msg_start *start)
                 reply.status = ST_BADCMD;
                 break;
         }
+#endif
         sysop("dsb sy");
         sysop("isb");
         reply.checksum = checksum(&reply, REPLY_SIZE - 4);

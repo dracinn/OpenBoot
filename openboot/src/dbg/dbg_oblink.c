@@ -53,9 +53,16 @@ static bool window_op(void *ctx, u64 *base, u64 *size)
 {
     struct dbg_oblink *g = ctx;
 
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+    (void)g;
+    *base = 0;
+    *size = 0;
+    return false; /* the diagnostic profile has no push target at all */
+#else
     *base = g->link->tadfu.win.base;
     *size = g->link->tadfu.win.size;
     return *base && *size;
+#endif
 }
 
 static void mem_write_op(void *ctx, u64 addr, const void *p, u32 n)

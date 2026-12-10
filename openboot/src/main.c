@@ -196,8 +196,14 @@ void openboot_main(void)
      * its KIS channel start as usual, the main loop runs with autoboot off (boot_policy.c debug_hold) and the host drives the boot over the monitor. */
     hold_verdict = dbg_hold_detect();
     /* A chainload from the detector's proxy (P_VECTOR) has set the next stage: nothing else runs before the jump. */
-    if (next_stage.entry)
+    if (next_stage.entry) {
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+        printf("diag: proxy chainload request refused by OB_DIAG_BOOT\n");
+        next_stage.entry = NULL;
+#else
         goto next_stage_ready;
+#endif
+    }
 #ifndef DBG_CORE_KEEP
     /* The debug core is held only for a boot a host listens to (verdict DEBUG/HELD); a DARK boot hands cpu17 to the guest. smp_start_secondaries has not run
      * yet, so the core is still in its reset state and starts with the others. DBG_CORE=keep compiles the call out: the reservation stays in every boot. */
@@ -269,7 +275,9 @@ void openboot_main(void)
 
     run_actions(lp_sip0);
 
+#if !(defined(OB_DIAG_BOOT) && OB_DIAG_BOOT)
 next_stage_ready:
+#endif
     if (!next_stage.entry) {
         panic("Nothing to do!\n");
     }

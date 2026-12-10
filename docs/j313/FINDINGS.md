@@ -19,6 +19,12 @@ Newest first. Every entry names evidence and confidence. `Host` means source, st
 
 
 
+
+## 2026-12-10 — Diagnostic profile control-channel hardening
+
+- Host: the first diagnostic implementation still left two control-channel escape paths: the legacy uartproxy memory/call/boot interface during the hold and OBLink PUSH frames after the debug core started. Both are being closed before the diagnostic artifact is treated as a valid experiment candidate: diagnostic uartproxy requests are refused wholesale, `OB_DIAG_BOOT` removes the PUSH capability and the push window operation returns no window. Evidence: source inspection plus `tests/dbg_host/test_oblink_diag.c` and `tests/dbg_host/check_diag_boot.sh`. Confidence: high as host/source evidence.
+- Host: the diagnostic profile now also requires `OB_HOLD_PLAIN=1`, `OB_HPM_ARM=0`, `OB_HPM_ROLEFIX=0`, `NATIVE_KIS=0`, `DBG_GADGET=1` and `OB_WDT_ARM=0`; incompatible combinations fail at make time. Evidence: `openboot/Makefile` dry-run refusal checks. Confidence: high.
+
 ## 2026-12-10 — Initial diagnostic profile implemented
 
 - Host: `OB_DIAG_BOOT=1` builds a no-write diagnostic object that stops after hold/debug-core preparation and enters a restricted monitor loop. The Makefile refuses release/write-capable diagnostic profiles. Evidence: `openboot/Makefile`, `openboot/src/main.c`, `openboot/src/dbg/diag_policy.c`, `tests/dbg_host/check_diag_boot.sh`. Confidence: high as host/source evidence; not hardware-tested.

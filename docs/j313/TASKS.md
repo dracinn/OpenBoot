@@ -26,7 +26,7 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 | J3-014 | Validate Firestorm/Icestorm CPU initialization | J3-013 | not started | Use ADT topology and existing T8103 fragments as references. |
 | J3-015 | Validate SMP/CPU-start path | J3-014 | not started | All expected cores, clean shutdown. |
 | J3-016 | Validate AIC1/timer/interrupt foundation | J3-013 | not started | Guest contract decision comes later. |
-| J3-017 | Build no-write minimal diagnostic image | J3-012 through J3-016 host work | not started | No write-capable flags. |
+| J3-017 | Build no-write minimal diagnostic image | J3-012 through J3-016 host work | in progress | `OB_DIAG_BOOT` is implemented and host-built, with proxy/push paths closed; final clean post-commit artifact and experiment registration remain. |
 | J3-080 | Restore macOS no-write host boot-object build | — | done | Canonical no-write `openboot.bin` at `de2143b` builds reproducibly, SHA-256 `0f423b5434c54ab78bb396c292fbd7fadf14ffe071cbf7c21037ae553fddcb99`; not a J313 diagnostic image and not hardware-tested. |
 | J3-018 | Hardware boot experiment to menu/banner | J3-011, J3-017, explicit approval | not started | Must be pre-registered in `EXPERIMENTS.md`. |
 

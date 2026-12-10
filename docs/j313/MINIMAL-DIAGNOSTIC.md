@@ -29,10 +29,10 @@ Forbidden in D0:
 - NVMe/ANS probing or command submission;
 - UEFI launch, payload launch, autoboot or boot-policy execution;
 - NVRAM/settings writes;
-- HPM arming, role-fix writes, VDM/debugusb routing or native KIS;
+- HPM arming, role-fix writes, VDM/debugusb routing or native KIS; the Makefile refuses those combinations with `OB_DIAG_BOOT=1`;
 - display/DCP power sequencing beyond passive use of any already valid boot framebuffer;
 - USB host/xHCI pass-through, PCIe/Wi-Fi, GPU, SEP, cpufreq changes or guest/EL2 virtualization tests;
-- image push, sideload or chainload.
+- image push, sideload or chainload, including the legacy uartproxy memory/call/boot channel and OBLink PUSH frames.
 
 D0 success is a repeatable OBLink monitor session, not a menu.
 
@@ -114,8 +114,9 @@ The initial implementation is present:
 1. `OB_DIAG_BOOT` defaults to 0 and is refused in release/write-capable profiles;
 2. a diagnostic build stops after the hold/debug-core preparation and enters a restricted monitor loop;
 3. monitor commands are whitelisted by `openboot/src/dbg/diag_policy.c`;
-4. `tests/dbg_host/check_diag_boot.sh` checks the ordering and profile rules;
-5. the first host-built artifact had SHA-256 `19f12448cbfa9fe30e2c19127d2d7efae9d995d0691757cfe7aa1b8868be6cef` at dirty build tag `e05538c-dirty`; rebuild and re-record after review because that artifact was pre-commit.
+4. the old uartproxy memory/call/boot channel is refused wholesale in diagnostic builds, and the OBLink push window/capability is disabled;
+5. `tests/dbg_host/check_diag_boot.sh` checks the ordering and profile rules;
+6. artifact hashes are commit-specific because the build tag is embedded; record the post-commit hash in the experiment ledger immediately before any hardware use, not as a durable property of the source tree.
 
 ## Relationship to the transport experiment
 

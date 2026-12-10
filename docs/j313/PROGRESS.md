@@ -56,8 +56,8 @@ Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture 
 2. Turn the private IORegistry reconstruction proof-of-concept into a reviewed, tested, reproducible host tool or document why it is not commit-worthy (`J3-068`).
 3. Capture exact GPT/LBA geometry read-only and measure the macOS 27.2 `26B123` staging requirement (`J3-006`, `J3-067`).
 4. Use the canonical no-write host artifact as the baseline for the J313-specific minimal diagnostic design; do not treat it as board support.
-5. Implement the narrow D0 diagnostic profile defined in `MINIMAL-DIAGNOSTIC.md` (`J3-017`) and stop before enrollment/hardware use.
-6. Design the smallest no-write diagnostic boot image (`J3-017`).
+5. Finish and review the hardened narrow D0 diagnostic profile defined in `MINIMAL-DIAGNOSTIC.md` (`J3-017`): proxy and OBLink push paths are closed, the Makefile refuses unsafe flag combinations, and a clean post-commit artifact hash still must be recorded.
+6. Produce the exact operator checklist and pre-register the first OBLink experiment in `EXPERIMENTS.md`; stop before enrollment/hardware use.
 7. Audit the new Aurora J313 native-AIC/SW-vEL2 evidence and test 28000.3779 kernel compatibility before Windows handoff (`AURORA-WINDOWS-BRINGUP.md`).
 
 ## Decisions recorded

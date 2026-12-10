@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "dbg/oblink_core.h"
+#include "dbg/dbg_config.h"
 #include "dbg/dbg_util.h" /* the debug core links no libc copy-down routine (check_boundary.sh): dbg_util has its own */
 
 static const u8 magic[4] = {0xff, 0xfe, 'O', 'B'};
@@ -168,7 +169,10 @@ void oblink_send_hello(struct oblink *o)
 static void on_hello(struct oblink *o, const u8 *p, u32 n)
 {
     u8 r[20];
-    u32 bl = 0, caps = OBL_CAP_MON | OBL_CAP_PUSH | OBL_CAP_REPLAY;
+    u32 bl = 0, caps = OBL_CAP_MON | OBL_CAP_REPLAY;
+#if !(defined(OB_DIAG_BOOT) && OB_DIAG_BOOT)
+    caps |= OBL_CAP_PUSH;
+#endif
 
     if (n < 12)
         return;

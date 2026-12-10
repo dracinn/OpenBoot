@@ -393,6 +393,12 @@ OB_HOLD_PLAIN ?= 0
 ifeq ($(filter $(OB_HOLD_PLAIN),0 1 2),)
 $(error OB_HOLD_PLAIN must be 0, 1 or 2)
 endif
+ifeq ($(OB_DIAG_BOOT)$(OB_HOLD_PLAIN),10)
+$(error OB_DIAG_BOOT=1 uses the plain-USB hold only: set OB_HOLD_PLAIN=1)
+endif
+ifeq ($(OB_DIAG_BOOT)$(OB_HOLD_PLAIN),12)
+$(error OB_DIAG_BOOT=1 uses the plain-USB hold only: set OB_HOLD_PLAIN=1)
+endif
 # The hold's build defaults (src/hold_cfg.h; the NVRAM setting ob-hold overrides each of them at run time): OB_HOLD_WIN_MS = gadget up to first bus reset (500..60000, default 1500 =
 # HOLD_CONNECT_MS), OB_HOLD_POLL = 1 runs the main loop's hpm poll (port watch, role ladder) inside the hold's idle hook (default 0). OB_HPM_ARM (below) is the third: UFPf + KDP at the start.
 OB_HOLD_WIN_MS ?= 1500
@@ -435,6 +441,18 @@ $(error OB_DIAG_BOOT=1 is a no-write diagnostic profile: refused with NVME_NO_WR
 endif
 ifeq ($(OB_DIAG_BOOT)$(OB_PROFILE),1release)
 $(error OB_DIAG_BOOT=1 is a development diagnostic profile: refused with OB_PROFILE=release)
+endif
+ifeq ($(OB_DIAG_BOOT)$(NATIVE_KIS),11)
+$(error OB_DIAG_BOOT=1 is the plain-USB OBLink diagnostic profile: refused with NATIVE_KIS=1)
+endif
+ifeq ($(OB_DIAG_BOOT)$(DBG_GADGET),10)
+$(error OB_DIAG_BOOT=1 needs DBG_GADGET=1: the restricted OBLink monitor is its only control link)
+endif
+ifeq ($(OB_DIAG_BOOT)$(OB_HOLD),10)
+$(error OB_DIAG_BOOT=1 needs OB_HOLD=1: without the hold there is no diagnostic OBLink transport)
+endif
+ifeq ($(OB_DIAG_BOOT)$(OB_WDT_ARM),11)
+$(error OB_DIAG_BOOT=1 only reports the watchdog: refused with OB_WDT_ARM=1)
 endif
 DBG_CFG_VAL += OB_DIAG_BOOT=$(OB_DIAG_BOOT)
 
@@ -2123,6 +2141,9 @@ OB_HPM_ARM ?= 0
 ifeq ($(filter $(OB_HPM_ARM),0 1),)
 $(error OB_HPM_ARM must be 0 or 1 (got $(OB_HPM_ARM)))
 endif
+ifeq ($(OB_DIAG_BOOT)$(OB_HPM_ARM),11)
+$(error OB_DIAG_BOOT=1 never arms the HPM debug mux: set OB_HPM_ARM=0)
+endif
 build/hpm_arm.o: CFLAGS += -DOB_HPM_ARM=$(OB_HPM_ARM)
 # OB_HPM_ROLEFIX=1 (the default): when hpm0 (the debug port) comes up DFP or source with an Apple host on the cable (reg 0x48 ID Header VID 0x05ac + USB host, or
 # an Apple VDM when 0x48 holds no identity) the hold's poll sends the 4CC SWUF (DR_Swap to UFP) and then SWSk (PR_Swap to sink) the way the kext's roleSwap sends
@@ -2130,6 +2151,9 @@ build/hpm_arm.o: CFLAGS += -DOB_HPM_ARM=$(OB_HPM_ARM)
 OB_HPM_ROLEFIX ?= 1
 ifeq ($(filter $(OB_HPM_ROLEFIX),0 1),)
 $(error OB_HPM_ROLEFIX must be 0 or 1 (got $(OB_HPM_ROLEFIX)))
+endif
+ifeq ($(OB_DIAG_BOOT)$(OB_HPM_ROLEFIX),11)
+$(error OB_DIAG_BOOT=1 never writes HPM role commands: set OB_HPM_ROLEFIX=0)
 endif
 build/hpm_arm.o: CFLAGS += -DOB_HPM_ROLEFIX=$(OB_HPM_ROLEFIX)
 build/pmu_rtc.o: CFLAGS += -I../uefi/OpenBootPkg/Include
