@@ -13,7 +13,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 - Observed macOS: 27.3 build 26C60; system firmware version `20457.61.4`; SIP enabled.
 - Measured free space: APFS container `49,295,327,232` bytes free (49.3 GB decimal, about 45.9 GiB); root/Data volume reports 49 GB decimal / 46 GiB available.
 - Internal disk shape: 251.0 GB disk; 185.0 GB main APFS physical store; about 60.1 GB unallocated between that store and the 5.4 GB Apple Recovery partition. Exact LBA geometry is still not captured.
-- Windows ARM64 ISO: 26H1 `28000.3779` ARM64 payload downloaded/verified; patched winiso ARM64 pipeline reached DISM servicing inside the WinPE helper VM; final ISO not yet present or verified.
+- Windows ARM64 ISO: 26H1 `28000.3779` ARM64 en-US Home/Pro ISO built and metadata-verified; SHA-256 `019acea27e705d8c075b6ef32680dbc9a370f07a38a3b8f2c2bd2c8ab18270f7`; no QEMU/hardware boot test yet.
 
 ## Current state
 
@@ -43,18 +43,19 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 | Internal write window | blocked | Depends on read-only storage and exact GPT/window evidence. |
 | Windows boot drivers | research | Aurora/Glass are references; no OpenBoot J313 drivers yet. |
 | Firmware extraction | research | Needs J313 SPI/BCM4378 inventory, not M5 N1 assumptions. |
-| Windows ISO | in progress | 26H1 `28000.3779` arm64 en-us Home/Pro payload verified; WinPE/DISM servicing started; final ISO not yet verified. |
+| Windows ISO | host-tested | Final ISO exists and passed metadata/content verification; bootability not yet tested. |
 
 ## Immediate next actions
 
 Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture is in `OPENBOOT-FUNCTIONS.md`; UUP script/app requirements are in `UUP-BUILD-SYSTEM.md`.
 
 
-1. Finish and verify the Windows ARM64 ISO acquisition (`J3-036`).
+1. Optionally smoke-test the verified ISO in QEMU without installing or partitioning; record the result as host evidence only.
 2. Turn the private IORegistry reconstruction proof-of-concept into a reviewed, tested, reproducible host tool or document why it is not commit-worthy (`J3-068`).
 3. Capture exact GPT/LBA geometry read-only and measure the macOS 27.2 `26B123` staging requirement (`J3-006`, `J3-067`).
-4. Decide the first debug-transport experiment (`J3-010`).
-5. Design the smallest no-write diagnostic boot image (`J3-017`).
+4. Fix the macOS host `wc -l` whitespace portability bug in the no-write checker after safety review.
+5. Decide the first debug-transport experiment (`J3-010`).
+6. Design the smallest no-write diagnostic boot image (`J3-017`).
 
 ## Decisions recorded
 
@@ -72,6 +73,6 @@ Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture 
 1. No true raw runtime J313 ADT capture method.
 2. No debug transport.
 3. No integrated J313 boot/UEFI/ANS support.
-4. Windows ARM64 ISO not yet built and verified.
+4. Windows ISO bootability not yet smoke-tested.
 5. Free space is tight for a comfortable internal installation even though a 60.1 GB unallocated gap exists.
 6. Exact external input/installation-media hardware not yet inventoried.

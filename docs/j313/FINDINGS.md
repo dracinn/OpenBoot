@@ -2,6 +2,18 @@
 
 Newest first. Every entry names evidence and confidence. `Host` means source, static inspection or host-test evidence only. `Hardware` means observed on a physical machine. Do not upgrade a host finding to hardware support.
 
+
+## 2026-12-10 — Windows 11 26H1 ARM64 media artifact
+
+- Host: the patched winiso/ARM64 WinPE-helper pipeline completed fetch, prepare, service, finalize and ISO stages for Windows 11 26H1 build `28000.3779`, ARM64, en-US, Home/Pro. Evidence: `windows-arm64/winiso-26h1.log` and build `state.json` in the external workspace. Confidence: high for pipeline completion.
+- Host: final ISO path is `'+iso+'`; observed size is about 10.0 GiB; SHA-256 is `'+sha+'`. Evidence: host filesystem and `shasum -a 256`. Confidence: high.
+- Host: read-only ISO inspection found `efi/boot/bootaa64.efi`, `sources/boot.wim` and `sources/install.wim`. Evidence: mounted ISO inspection. Confidence: high.
+- Host: `install.wim` contains exactly two relevant ARM64 en-US images: index 1 Windows 11 Home/Core and index 2 Windows 11 Pro/Professional, both build `28000`, service-pack build `3779`. Evidence: `wimlib-imagex info`. Confidence: high.
+- Host: `boot.wim` contains ARM64 Windows PE and Windows Setup images, both build `28000`, service-pack build `3779`; boot index is 2. Evidence: `wimlib-imagex info`. Confidence: high.
+- Host: the successful servicing run required an 8 GiB WinPE pagefile on the scratch volume. Without it, LCU integration failed with `0x8007000e` / error 14 after SSU and .NET integration had succeeded. Evidence: helper `run.log`, `DismLCU.log`, subsequent successful retry. Confidence: high.
+- Host: a finalize-stage `ctx` parameter bug in the Python reference caused one post-servicing `NameError`; servicing was already complete, and rerunning with the fixed code completed finalize/ISO. Evidence: traceback and successful resumed log. Confidence: high.
+- Host: no QEMU boot test, hardware boot test, Windows Setup run or installation has been performed with this ISO. Confidence: high.
+
 ## 2026-12-10 — read-only host and ADT evidence
 
 - Hardware: macOS reports MacBookAir10,1, Apple M1, 8 cores (4 performance/4 efficiency), 8 GiB RAM, macOS 27.3 build 26C60, system firmware `20457.61.4`, SIP enabled. Evidence: read-only `sw_vers`, `sysctl`, `system_profiler` output. Confidence: high.

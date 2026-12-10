@@ -140,14 +140,16 @@ Local patches already made:
 - optional native PA30/PA31 expansion through `MS_DELTA`;
 - short macOS-safe QEMU monitor socket path in `/tmp`.
 
-Current build status at the time of writing:
+Current build status:
 
-- fetch and prepare stages completed;
-- Home and Pro exported into `install.wim`;
-- `winre.wim` exported;
-- LCU expanded and repacked;
-- ARM64 WinPE helper VM successfully booted after fixing the monitor-socket path-length bug;
-- helper VM entered DISM servicing and was expanding the cumulative update.
+- fetch, prepare, service, finalize and ISO stages completed;
+- Home and Pro were serviced successfully;
+- WinRE/SafeOS/boot image servicing completed;
+- final ISO exists and passed independent metadata/content verification;
+- SHA-256: `019acea27e705d8c075b6ef32680dbc9a370f07a38a3b8f2c2bd2c8ab18270f7`;
+- no QEMU boot smoke test or hardware boot test has been performed.
+
+Important servicing lesson: the first LCU attempt failed with `0x8007000e` because WinPE had no pagefile. Creating an 8 GiB scratch-volume pagefile with `wpeutil CreatePageFile` allowed the LCU integration to complete. A finalize-only `ctx` bug was fixed separately and did not invalidate servicing.
 
 ## 7. Operational commands
 
@@ -166,16 +168,16 @@ The exact build invocation used was:
 ./winiso --work "$WORKSPACE/windows-arm64/winiso-work" build \
   --id 35a4876a-3fa8-4b99-8d7c-75d7e13ff8eb \
   --build 28000.3779 --arch arm64 --lang en-us \
-  --editions core,professional --no-virtual \
+  --editions core,professional --no-virtual --no-cleanup \
   --out "$WORKSPACE/windows-arm64/26h1-output" \
   --cpus 4 --mem 4 --keep-work --screenshots 60
 ```
 
 Here `$WORKSPACE` means the external workspace, currently documented locally as `/Volumes/Storage/AppleSiliconWin11`. Do not hardcode that path in reusable code.
 
-## 8. Verification required for the final ISO
+## 8. Verification performed and required for future ISOs
 
-Before using any generated ISO, verify and record:
+For the first artifact, SHA-256, boot-file presence, ARM64 architecture, edition indexes/names, language and build metadata were verified. Before using any future generated ISO, verify and record:
 
 - SHA-256;
 - exact size;

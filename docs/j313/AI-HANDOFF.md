@@ -22,7 +22,9 @@ Important local artifacts:
 - `$WORKSPACE/private/tools/winiso` — private patched winiso research copy;
 - `$WORKSPACE/private/tools/ms-delta` — Rust delta implementation used for PSF;
 - `$WORKSPACE/private/tools/evox-*` — private Android bring-up repository clones;
-- `$WORKSPACE/windows-arm64/winiso-26h1.log` — active build log.
+- `$WORKSPACE/windows-arm64/winiso-26h1.log` — completed build log;
+- `$WORKSPACE/uup-media-creation-tool` — public UUP media-tool repository and implementation handoff;
+- `$WORKSPACE/OpenBoot-Installer` — public OpenBoot installer repository scaffold.
 
 ## Current project state snapshot
 
@@ -40,7 +42,19 @@ Important local artifacts:
 
 Current target: Windows 11 26H1 ARM64 `28000.3779`, en-US, Home/Pro, UUP id `35a4876a-3fa8-4b99-8d7c-75d7e13ff8eb`.
 
-The Microsoft payload is fully downloaded and verified. Native macOS PSF expansion is proven. The active build uses patched `winiso` with an ARM64 WinPE helper VM. At the time of writing it had reached actual DISM servicing inside the helper VM.
+The Microsoft payload was fully downloaded and verified. Native macOS PSF expansion was proven. The patched `winiso` ARM64 WinPE-helper pipeline completed servicing, finalization and ISO creation. The resulting ISO was independently metadata-verified as ARM64 en-US Home/Pro build `28000.3779`. It has not yet been boot-tested in QEMU or on hardware.
+
+Final ISO:
+
+```text
+/Volumes/Storage/AppleSiliconWin11/windows-arm64/26h1-output/28000.3779.261205-1037.BR_RELEASE_SVC_PROD1_CLIENTMULTI_ARM64FRE_EN-US.ISO
+```
+
+SHA-256:
+
+```text
+019acea27e705d8c075b6ef32680dbc9a370f07a38a3b8f2c2bd2c8ab18270f7
+```
 
 A previous full Windows ARM64 VM exists in the Windows workspace as a fallback, but it is shut down to save memory. Do not run both heavy VMs simultaneously on this 8 GiB host.
 
@@ -50,12 +64,13 @@ The EvoX/Android private repositories were cloned locally and mined before any p
 
 ## Immediate next actions
 
-1. Watch `$WORKSPACE/windows-arm64/winiso-26h1.log` until the WinPE servicing VM finishes.
-2. If QEMU fails, inspect the `vm/run/qemu.log`, `STARTED`, `run.log` and `EXITCODE` artifacts under the build directory.
-3. Once ISO creation completes, verify architecture/editions/build/hash as specified in `UUP-BUILD-SYSTEM.md`.
-4. Document the resulting ISO in `PROGRESS.md` and `FINDINGS.md` before using it.
-5. Return to OpenBoot build blocker: fix/test the macOS `wc -l` whitespace bug in the no-write checker only after reviewing the safety script carefully.
-6. Continue installer planning; do not perform physical mutation.
+1. Treat the ISO as media-ready for controlled QEMU smoke testing only; do not install, partition or boot hardware with it yet.
+2. Return to the OpenBoot build blocker: fix/test the macOS `wc -l` whitespace bug in the no-write checker only after reviewing the safety script carefully.
+3. Produce a reproducible no-write OpenBoot host artifact.
+4. Choose and document an entitled raw runtime ADT capture method; the current fixture is only a sanitized IORegistry reconstruction.
+5. Design the OBLink debug-transport experiment before any risky boot test.
+6. Continue installer planning in `OpenBoot-Installer`; do not perform physical mutation.
+7. Keep the UUP production implementation in `uup-media-creation-tool`, especially `docs/BUILD-28000.3779-HANDOFF.md` and `docs/IMPLEMENTATION-PLAN.md`.
 
 ## Useful commands
 
