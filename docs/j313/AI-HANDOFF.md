@@ -36,6 +36,7 @@ Important local artifacts:
 - The J313 device descriptor exists at `devices/t8103/j313.toml`.
 - The current `devices/t8103/j313/adt.bin` fixture is a sanitized ADT-shaped IORegistry reconstruction, not raw runtime ADT.
 - Analyzer evidence sees expected chip/board/DRAM and key hardware blocks, but that is static evidence only.
+- A generic macOS host no-write `openboot.bin` now builds reproducibly after a narrow checker whitespace fix. It is not a J313-specific diagnostic image and not hardware evidence. The canonical committed-source artifact at `de2143b` has SHA-256 `0f423b5434c54ab78bb396c292fbd7fadf14ffe071cbf7c21037ae553fddcb99` for `openboot.bin`.
 - The first hardware experiment should be a no-write diagnostic boot with OBLink logging, not storage.
 
 ### Windows ISO pipeline
@@ -65,8 +66,8 @@ The EvoX/Android private repositories were cloned locally and mined before any p
 ## Immediate next actions
 
 1. Treat the ISO as media-ready for controlled QEMU smoke testing only; do not install, partition or boot hardware with it yet.
-2. Return to the OpenBoot build blocker: fix/test the macOS `wc -l` whitespace bug in the no-write checker only after reviewing the safety script carefully.
-3. Produce a reproducible no-write OpenBoot host artifact.
+2. Use the canonical no-write artifact only as a host-build baseline; do not use it for enrollment or hardware boot without a pre-registered experiment.
+3. Design the J313-specific minimal diagnostic image (`J3-017`) rather than treating the generic artifact as board support.
 4. Choose and document an entitled raw runtime ADT capture method; the current fixture is only a sanitized IORegistry reconstruction.
 5. Design the OBLink debug-transport experiment before any risky boot test.
 6. Continue installer planning in `OpenBoot-Installer`; do not perform physical mutation.
