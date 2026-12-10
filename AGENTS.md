@@ -240,9 +240,19 @@ check is worse than the failure.
 - The pull request says what was tested, on which hardware, and whether AI
   assistance was significant. See `docs-src/contributing/ai-assisted.md`.
 
-## Fork-local J313 bring-up workspace
+## Fork-local hardware bring-up workspaces
 
-This fork carries persistent J313/T8103 bring-up documentation under
-`docs/j313/`. Before working on that device, read `docs/j313/AGENTS.md`,
-`docs/j313/PROGRESS.md` and `docs/j313/FINDINGS.md`, and keep them current.
-They are fork-local handoff notes; the rules above still win.
+Every new hardware bring-up gets its own persistent directory,
+`docs/<board>/`, using the same structure as the J313 reference workspace:
+`AGENTS.md`, `README.md`, `PROGRESS.md`, `TASKS.md`, `FINDINGS.md`,
+`HARDWARE.md`, `INSTALLER.md`, `EXPERIMENTS.md` and `REFERENCES.md`. Do not
+scatter bring-up state across session notes, pull-request text or unrelated
+documentation. The directory is the canonical handoff for resuming work
+without prior chat context.
+
+This fork currently carries the J313/T8103 workspace under `docs/j313/`.
+Before working on a device, read that device's `AGENTS.md`, `PROGRESS.md`
+and `FINDINGS.md`, and keep them current. When a second bring-up starts,
+factor the common workflow into a shared bring-up template or checklist
+instead of copying stale board-specific text. These are fork-local handoff
+notes; the rules above still win.

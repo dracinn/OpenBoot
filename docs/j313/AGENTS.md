@@ -1,6 +1,6 @@
 # J313 OpenBoot bring-up: agent guide
 
-This directory is the persistent handoff for porting OpenBoot to the MacBook Air M1 2020 (`MacBookAir10,1`, board `j313`, SoC `T8103`, 8 GiB RAM). Read the repository-root `AGENTS.md` and `RULES.md` first; they are binding. This file is fork-local orientation for resuming work without prior chat context.
+This directory is the persistent handoff for porting OpenBoot to the MacBook Air M1 2020 (`MacBookAir10,1`, board `j313`, SoC `T8103`, 8 GiB RAM). It is also the reference instance of the fork's per-board `docs/<board>/` bring-up workspace structure. Read the repository-root `AGENTS.md` and `RULES.md` first; they are binding. This file is fork-local orientation for resuming work without prior chat context.
 
 ## Current goal
 
