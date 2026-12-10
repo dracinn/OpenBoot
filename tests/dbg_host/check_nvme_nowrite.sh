@@ -63,9 +63,9 @@ rule1() {
 rule2() {
     local f=$1 n
     [ -f "$f" ] || { echo "nowrite: no image $f (build it first: make -C openboot USE_CLANG=1 build/openboot-raw.elf)" >&2; return 1; }
-    n=$(grep -aoF "$banner" "$f" | wc -l)
+    n=$(( $(grep -aoF "$banner" "$f" | wc -l) ))
     [ "$n" = 1 ] || { echo "nowrite: rule 2: '$banner' found $n times, not once" >&2; return 1; }
-    n=$(grep -aoF "$guard" "$f" | wc -l)
+    n=$(( $(grep -aoF "$guard" "$f" | wc -l) ))
     [ "$n" = 1 ] || { echo "nowrite: rule 2b: the run-time guard string '$guard' found $n times, not once" >&2; return 1; }
 }
 
