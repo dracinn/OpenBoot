@@ -70,3 +70,7 @@ Do not call a build “working”, “stable” or “supported” without linki
 ## Commit boundary
 
 OpenBoot requires a human submitter's sign-off. An AI tool must not add a sign-off or attribution trailer on its own. Prepare narrow commits and let the human reviewer/tester perform or explicitly approve the sign-off.
+
+## Fresh-session order
+
+Before making any change, read `AI-HANDOFF.md` first, then this file, then `PROGRESS.md`, `FINDINGS.md`, `TASKS.md`, `OPENBOOT-FUNCTIONS.md`, `INSTALLER.md` and `UUP-BUILD-SYSTEM.md`. Update `AI-HANDOFF.md` whenever active artifacts, pipelines or next actions change.

@@ -64,7 +64,8 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 | ID | Task | Depends on | Status | Evidence/notes |
 |---|---|---|---|---|
 | J3-035 | Build host machine/disk/ISO inspector | — | research | Read-only; validates model, macOS, disk, ISO and free space. |
-| J3-036 | Implement Windows ARM64 ISO verification | J3-035 | in progress | Public-release 25H2 `26200.10248` arm64 download selected/acquiring; verification not done. |
+| J3-036 | Implement Windows ARM64 ISO verification | J3-035 | in progress | 26H1 `28000.3779` ARM64 payload verified; winiso/WinPE servicing in progress; final ISO verification not done. |
+| J3-070 | Document UUP website-parity options and downloader/app requirements | J3-036 | host-tested | Initial documentation in `UUP-BUILD-SYSTEM.md`; implementation not started. |
 | J3-037 | Implement dry-run internal disk planner | J3-035 | not started | Emits exact plan and refusals; no mutation. |
 | J3-038 | Implement Aurora-style 27.2 stub planner | J3-037 | research | Pinned 26B123 restore image; validate boot/Recovery floors. |
 | J3-039 | Implement stub population/validation | J3-038 | not started | System/Data/Preboot/Recovery and owner metadata. |

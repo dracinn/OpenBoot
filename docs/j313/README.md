@@ -106,3 +106,7 @@ J313 may be called supported only when all of these are true:
 4. Windows installs and reaches desktop using documented steps;
 5. rollback/removal is documented and tested;
 6. evidence is linked in `EXPERIMENTS.md` and `FINDINGS.md`.
+
+## No-context handoff
+
+Start with `AI-HANDOFF.md` if you are a fresh AI or human session. `OPENBOOT-FUNCTIONS.md` explains the boot/installer architecture. `UUP-BUILD-SYSTEM.md` documents Windows image acquisition/conversion and the required website-parity options.

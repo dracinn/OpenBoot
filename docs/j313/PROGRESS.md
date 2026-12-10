@@ -13,7 +13,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 - Observed macOS: 27.3 build 26C60; system firmware version `20457.61.4`; SIP enabled.
 - Measured free space: APFS container `49,295,327,232` bytes free (49.3 GB decimal, about 45.9 GiB); root/Data volume reports 49 GB decimal / 46 GiB available.
 - Internal disk shape: 251.0 GB disk; 185.0 GB main APFS physical store; about 60.1 GB unallocated between that store and the 5.4 GB Apple Recovery partition. Exact LBA geometry is still not captured.
-- Windows ARM64 ISO: UUP dump public-release download selected and acquisition started; not yet present or verified.
+- Windows ARM64 ISO: 26H1 `28000.3779` ARM64 payload downloaded/verified; patched winiso ARM64 pipeline reached DISM servicing inside the WinPE helper VM; final ISO not yet present or verified.
 
 ## Current state
 
@@ -43,9 +43,12 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 | Internal write window | blocked | Depends on read-only storage and exact GPT/window evidence. |
 | Windows boot drivers | research | Aurora/Glass are references; no OpenBoot J313 drivers yet. |
 | Firmware extraction | research | Needs J313 SPI/BCM4378 inventory, not M5 N1 assumptions. |
-| Windows ISO | in progress | UUP public release 25H2 `26200.10248` arm64 en-us Home/Pro selected; download/conversion not yet complete or verified. |
+| Windows ISO | in progress | 26H1 `28000.3779` arm64 en-us Home/Pro payload verified; WinPE/DISM servicing started; final ISO not yet verified. |
 
 ## Immediate next actions
+
+Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture is in `OPENBOOT-FUNCTIONS.md`; UUP script/app requirements are in `UUP-BUILD-SYSTEM.md`.
+
 
 1. Finish and verify the Windows ARM64 ISO acquisition (`J3-036`).
 2. Turn the private IORegistry reconstruction proof-of-concept into a reviewed, tested, reproducible host tool or document why it is not commit-worthy (`J3-068`).
@@ -56,7 +59,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 ## Decisions recorded
 
 - The current target is Windows on internal NVMe.
-- The first Windows image should be the latest UUP-dump public-release ARM64 build, not the experimental 26H1 branch: Windows 11 25H2 `26200.10248`, en-us, Home/Pro.
+- The active Windows image target is Windows 11 26H1 `28000.3779` ARM64 en-US Home/Pro, explicitly selected by the user. The older 25H2/26100 artifacts are bootstrap/template material only.
 - The macOS bootstrap should follow Aurora's synthesized 6.0 GB-decimal (about 5.6 GiB) macOS 27.2 `26B123` stub model rather than `asr` replication.
 - The main macOS installation's boot policy must not be weakened.
 - Initial object-format hypothesis is OpenBoot's existing raw-object path; Mach-O wrapping is an open comparison, not a decision.
@@ -69,6 +72,6 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 1. No true raw runtime J313 ADT capture method.
 2. No debug transport.
 3. No integrated J313 boot/UEFI/ANS support.
-4. Windows ARM64 ISO not yet downloaded and verified.
+4. Windows ARM64 ISO not yet built and verified.
 5. Free space is tight for a comfortable internal installation even though a 60.1 GB unallocated gap exists.
 6. Exact external input/installation-media hardware not yet inventoried.
