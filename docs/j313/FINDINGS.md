@@ -18,6 +18,13 @@ Newest first. Every entry names evidence and confidence. `Host` means source, st
 
 
 
+
+## 2026-12-10 — Initial diagnostic profile implemented
+
+- Host: `OB_DIAG_BOOT=1` builds a no-write diagnostic object that stops after hold/debug-core preparation and enters a restricted monitor loop. The Makefile refuses release/write-capable diagnostic profiles. Evidence: `openboot/Makefile`, `openboot/src/main.c`, `openboot/src/dbg/diag_policy.c`, `tests/dbg_host/check_diag_boot.sh`. Confidence: high as host/source evidence; not hardware-tested.
+- Host: focused diagnostic policy tests passed 4/4; `check_diag_boot: ok`; the diagnostic artifact linked with `check_nvme_nowrite: PASS`, `check_image_layout: PASS` and `check_el2_xn_image: PASS`. Evidence: local build/test output. Confidence: high for host validation only.
+- Host: `build/test_mon` remains blocked by pre-existing macOS `%lu`/`u64` format portability errors in `dbg_mon.c`; this is not caused by the diagnostic patch. Confidence: high.
+
 ## 2026-12-10 — Minimal diagnostic-image scope defined
 
 - Host: the first J313 object must stop after memory/ADT/exception/watchdog/PMGR/hpm0-read/`usb-drd0`/OBLink-hold/monitor startup. NVMe/ANS, UEFI launch, boot-policy execution, HPM writes, native KIS, display power control, USB host/xHCI, PCIe/Wi-Fi, GPU, SEP, cpufreq changes, push and sideload are outside D0. Evidence: `MINIMAL-DIAGNOSTIC.md`. Confidence: high as a safety design; implementation absent.

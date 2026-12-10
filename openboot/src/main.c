@@ -122,6 +122,23 @@ void run_actions(__maybe_unused u64 lp_sip0)
     dbg_main_loop();
 }
 
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+/* The diagnostic profile's stop: a heartbeat plus mailbox service only. main_stage deliberately never becomes
+ * MAINLOOP, so dbg_cmd_allowed refuses every main-side command; the debug-side monitor is whitelisted separately. */
+static void __attribute__((noreturn)) diag_main_loop(void)
+{
+    volatile struct dbg_mbox *mb = dbg_main_mbox();
+
+    printf("diag: OB_DIAG_BOOT restricted monitor loop; firmware/display/storage/launch paths are not entered\n");
+    for (;;) {
+        if (mb)
+            mb->main_hb++;
+        dbg_mbox_service();
+        main_checkpoint();
+    }
+}
+#endif
+
 void openboot_main(void)
 {
     u64 lp_sip0 = 0;
@@ -197,6 +214,9 @@ void openboot_main(void)
         printf("hold: verdict=debug (%s): %s, autoboot off\n", sideload_hold_inherited() ? "inherited" : "host present", dbg_rc ? "KIS FAILED" : "KIS up");
         printf("%s\n", dbg_hold_summary()); /* again, now that the debug core is up: a host that attaches later reads it from the console replay or `log` as well as from `info` */
     }
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+    diag_main_loop();
+#endif
     /* The debug core writes the sideload window, so it proves the block writable first: the window is what it can write, or another block (sideload_window_verify) */
     if (hold_verdict == HOLD_DEBUG && !dbg_rc)
         sideload_window_verify();

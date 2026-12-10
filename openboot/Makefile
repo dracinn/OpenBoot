@@ -424,6 +424,20 @@ $(error OB_HOLD must be 0 or 1 (got $(OB_HOLD)))
 endif
 DBG_CFG_VAL += OB_HOLD=$(OB_HOLD)
 
+# OB_DIAG_BOOT=1: a lab diagnostic object stops after the debug hold/core and runs only the restricted monitor loop.
+# Default 0: startup and the monitor are unchanged. Never a shipping or write-capable profile.
+OB_DIAG_BOOT ?= 0
+ifeq ($(filter $(OB_DIAG_BOOT),0 1),)
+$(error OB_DIAG_BOOT must be 0 or 1)
+endif
+ifeq ($(OB_DIAG_BOOT)$(NVME_NO_WRITE),10)
+$(error OB_DIAG_BOOT=1 is a no-write diagnostic profile: refused with NVME_NO_WRITE=0)
+endif
+ifeq ($(OB_DIAG_BOOT)$(OB_PROFILE),1release)
+$(error OB_DIAG_BOOT=1 is a development diagnostic profile: refused with OB_PROFILE=release)
+endif
+DBG_CFG_VAL += OB_DIAG_BOOT=$(OB_DIAG_BOOT)
+
 # OB_STANDALONE=1: this object reads OpenBoot's NVRAM settings (ob-autoboot, ob-default, ob-timeout, ob-lastfail; src/ob_settings.c). With ob-autoboot=1 and
 # a default that is found, the boot policy (src/boot_policy.c) starts that entry when the launch time comes (the later of 10 s after the main loop starts,
 # the keyboard ready + 500 ms and ob-timeout); Space, ob.boot=menu, a resume flag, an ob. token, three failures in a row or no usable setting say menu.
@@ -1711,7 +1725,7 @@ OBJECTS := \
 	cpufreq.o \
 	dapf.o \
 	dart.o \
-	dbg/dbg_core.o $(if $(filter 1,$(MON_DOCKCHANNEL)),dbg/dbg_dockch.o) dbg/dbg_fbshot.o dbg/dbg_fbconv.o dbg/dbg_sideload_scan.o dbg/dbg_main.o dbg/dbg_mbox.o dbg/dbg_mode.o dbg/dbg_mon.o dbg/dbg_prof_core.o dbg/dbg_obhid_inj.o dbg/dbg_park.o dbg/dbg_prepare.o dbg/dbg_rsp.o dbg/dbg_sysregs.o dbg/dbg_usbpt.o dbg/dbg_util.o dbg/dbg_vectors.o \
+	dbg/dbg_core.o $(if $(filter 1,$(MON_DOCKCHANNEL)),dbg/dbg_dockch.o) $(if $(filter 1,$(OB_DIAG_BOOT)),dbg/diag_policy.o) dbg/dbg_fbshot.o dbg/dbg_fbconv.o dbg/dbg_sideload_scan.o dbg/dbg_main.o dbg/dbg_mbox.o dbg/dbg_mode.o dbg/dbg_mon.o dbg/dbg_prof_core.o dbg/dbg_obhid_inj.o dbg/dbg_park.o dbg/dbg_prepare.o dbg/dbg_rsp.o dbg/dbg_sysregs.o dbg/dbg_usbpt.o dbg/dbg_util.o dbg/dbg_vectors.o \
 	$(if $(filter 1,$(DBG_GADGET)),dbg/dbg_dart.o dbg/dbg_desc.o dbg/dbg_dwc3.o dbg/dbg_link.o dbg/dbg_chan.o dbg/dbg_console.o dbg/oblink_core.o dbg/dbg_oblink.o) \
 	$(if $(or $(filter 1,$(RSM_DART_TEST)),$(filter 1,$(NATIVE_KIS))),dbg/dbg_rsmdart.o) $(if $(filter 1,$(NATIVE_KIS)),dbg/dbg_native.o dbg/native_kis_core.o) \
 	$(if $(filter 1,$(HWPROBE)),dbg/dbg_hwprobe.o dbg/dbg_pmp_m5a.o ptd_decode.o soc/t6050/tsens_t6050.o $(if $(filter 1,$(AGX_FWBOOT)),,agxcore/agx_crash.o) agxcore/agx_diag_fmt.o) \

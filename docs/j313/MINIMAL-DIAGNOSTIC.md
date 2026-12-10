@@ -1,6 +1,6 @@
 # J313 minimal no-write diagnostic image
 
-Status: design only. No such J313-specific image has been implemented, built or run. This document defines the smallest useful first hardware object and the host evidence required before asking for enrollment approval.
+Status: initial `OB_DIAG_BOOT=1` implementation built and host-checked; not run on hardware. This document defines the smallest useful first hardware object and the host evidence required before asking for enrollment approval.
 
 ## Why the current generic artifact is not enough
 
@@ -109,13 +109,13 @@ The exact final profile must be expressed as a reviewed make/config profile, not
 
 The profile should prefer compile-time object exclusion plus a small ordering guard. It should not weaken existing checks or remove safety symbols. If exclusion is not practical for an object, the profile may leave it linked only when it is provably never called before the controlled stop; that distinction must be visible in the artifact evidence.
 
-The first implementation should be narrow:
+The initial implementation is present:
 
-1. add the diagnostic profile and ordering check;
-2. build it;
-3. run host checks;
-4. document exact artifact identity;
-5. stop for owner review before any enrollment or hardware step.
+1. `OB_DIAG_BOOT` defaults to 0 and is refused in release/write-capable profiles;
+2. a diagnostic build stops after the hold/debug-core preparation and enters a restricted monitor loop;
+3. monitor commands are whitelisted by `openboot/src/dbg/diag_policy.c`;
+4. `tests/dbg_host/check_diag_boot.sh` checks the ordering and profile rules;
+5. the first host-built artifact had SHA-256 `19f12448cbfa9fe30e2c19127d2d7efae9d995d0691757cfe7aa1b8868be6cef` at dirty build tag `e05538c-dirty`; rebuild and re-record after review because that artifact was pre-commit.
 
 ## Relationship to the transport experiment
 

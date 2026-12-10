@@ -4,6 +4,7 @@
 #include "dbg/dbg_mon.h"
 #include <stdarg.h>
 #include "dbg/dbg_config.h"
+#include "dbg/diag_policy.h"
 #include "dbg/dbg_fbshot.h"
 #ifdef ANS_NATIVE
 #include "el2_ans_native.h"
@@ -5458,6 +5459,12 @@ int mon_exec(struct dbg_mon *m, const char *line, struct dbg_mon_out *out, u64 n
         return bad_args(out);
     if (!argc)
         return cmd_help(out);
+#if defined(OB_DIAG_BOOT) && OB_DIAG_BOOT
+    if (!diag_mon_allowed(argc, argv)) {
+        put(out, "diag: command refused by OB_DIAG_BOOT\n");
+        return MON_ERR;
+    }
+#endif
 
     for (u32 i = 0; i < sizeof mbox_cmds / sizeof mbox_cmds[0]; i++) {
         int n = words(mbox_cmds[i].name, argc, argv);
