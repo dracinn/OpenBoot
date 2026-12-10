@@ -1,6 +1,6 @@
 # AI handoff — read this first
 
-This file is the minimum context needed for a fresh AI session to continue the J313/Windows work safely. Read `AGENTS.md`, `README.md`, `PROGRESS.md`, `TASKS.md`, `FINDINGS.md`, `EXPERIMENTS.md`, `INSTALLER.md`, `OPENBOOT-FUNCTIONS.md` and `UUP-BUILD-SYSTEM.md` before acting.
+This file is the minimum context needed for a fresh AI session to continue the J313/Windows work safely. Read `AGENTS.md`, `README.md`, `PROGRESS.md`, `TASKS.md`, `FINDINGS.md`, `EXPERIMENTS.md`, `INSTALLER.md`, `OPENBOOT-FUNCTIONS.md`, `UUP-BUILD-SYSTEM.md`, `AURORA-WINDOWS-BRINGUP.md` and `AIC1-BACKEND-AUDIT.md` before acting.
 
 ## Non-negotiable safety constraints
 
@@ -71,6 +71,7 @@ The EvoX/Android private repositories were cloned locally and mined before any p
 5. Design the OBLink debug-transport experiment before any risky boot test.
 6. Continue installer planning in `OpenBoot-Installer`; do not perform physical mutation.
 7. Keep the UUP production implementation in `uup-media-creation-tool`, especially `docs/BUILD-28000.3779-HANDOFF.md` and `docs/IMPLEMENTATION-PLAN.md`.
+8. Resolve the new interrupt-architecture and Windows-kernel compatibility gates documented in `AURORA-WINDOWS-BRINGUP.md` before any Windows kernel handoff.
 
 ## Useful commands
 

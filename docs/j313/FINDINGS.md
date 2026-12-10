@@ -3,6 +3,19 @@
 Newest first. Every entry names evidence and confidence. `Host` means source, static inspection or host-test evidence only. `Hardware` means observed on a physical machine. Do not upgrade a host finding to hardware support.
 
 
+## 2026-12-11 — AIC1 backend static audit
+
+- Host: OpenBoot's low-level AIC1 register constants mostly match the Glass T8103 contract, including event/IPI/target/software/mask bank offsets. Evidence: `AIC1-BACKEND-AUDIT.md`. Confidence: high as static source comparison; no hardware validation.
+- Host: OpenBoot's production vGIC backend currently uses stub global-enable and routing callbacks, and its mask path is limited to explicitly registered forwarding rows. Evidence: `openboot/src/el2_vgic.c` and `AIC1-BACKEND-AUDIT.md`. Confidence: high. Consequence: the existing vGIC cannot simply be pointed at J313 AIC1.
+- Host: the OpenBoot forwarding helpers use a newer-AIC global configuration offset `0x14`, while the Glass AIC1 contract validates `0x10`. Evidence: `openboot/src/usbpt_irq.h`, `Glass/drivers/AppleAic/aic1_platform.c` and `AIC1-BACKEND-AUDIT.md`. Confidence: high as source mismatch; hardware meaning must be validated before any write.
+
+## 2026-12-11 — Aurora exact-target Windows-boot evidence
+
+- Host: public Aurora-family `unified-windows` branches now contain exact J313/T8103 Windows-boot work, including native AIC1 handoff, T8103 board preparation, MSI/PCIe sequencing, USB-C handoff profiles and software Virtual-EL2. Evidence: `aura` `197514fb`, `mu` `0737ce6`, `Glass` `4b34f849` and their commit messages. Confidence: high that the code/claims exist; the validation belongs to Aurora, not OpenBoot.
+- Host: Aura commit evidence reports live J313 Windows 11 Pro `26200.8037` validation with Hyper-V/WSL2 under software Virtual-EL2 and bare-metal native-AIC parity when nested EL2 is disabled. Evidence: commit `c80a9bad` in `aura`. Confidence: high as upstream evidence; not independently reproduced here.
+- Host: Glass uses dynamic `ntoskrnl` resolution for AicHal because the native-AIC handoff patches kernel interrupt-registration internals. Documented resolver acceptance covers 26200-series kernels, not the newly built 28000.3779 ISO. Evidence: `Glass/docs/native-aic-kernel-resolution.md`. Confidence: high. Consequence: 28000.3779 compatibility is an explicit pre-hardware gate.
+- Host: detailed comparison and revised bring-up gates are recorded in `AURORA-WINDOWS-BRINGUP.md`. Confidence: high as analysis, not hardware evidence.
+
 ## 2026-12-10 — Windows 11 26H1 ARM64 media artifact
 
 - Host: the patched winiso/ARM64 WinPE-helper pipeline completed fetch, prepare, service, finalize and ISO stages for Windows 11 26H1 build `28000.3779`, ARM64, en-US, Home/Pro. Evidence: `windows-arm64/winiso-26h1.log` and build `state.json` in the external workspace. Confidence: high for pipeline completion.

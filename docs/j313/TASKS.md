@@ -114,3 +114,16 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 | J3-064 | Audio | J3-050 | not started | Large post-install subsystem. |
 | J3-065 | G13 GPU acceleration | J3-050 | not started | New generation-specific Windows driver work. |
 | J3-066 | Sleep/resume and power-button/lid behavior | J3-061 | not started | Must not compromise storage safety. |
+
+## M10 — Aurora Windows parity gates
+
+These tasks are research/design gates, not permission to bypass the required no-write hardware order.
+
+| ID | Task | Depends on | Status | Evidence/notes |
+|---|---|---|---|---|
+| J3-071 | Audit exact J313 Aurora/Mu/Glass Windows-boot evidence | — | research | Initial audit documented in `AURORA-WINDOWS-BRINGUP.md`; upstream evidence is not independently reproduced. |
+| J3-072 | Decide vGIC, native AIC1/AicHal, or hybrid Windows interrupt architecture | J3-016, J3-071 | research | Must precede further J313 interrupt-contract implementation; first backend audit is `AIC1-BACKEND-AUDIT.md`. |
+| J3-073 | Validate Glass dynamic kernel resolver against exact `28000.3779` `ntoskrnl.exe` | ISO supplied, J3-071 | not started | 26200-series evidence does not establish 26H1 compatibility. |
+| J3-074 | Audit T8103 board power/PCIe/SPI/DCP sequencing against OpenBoot ownership | J3-005, J3-071 | not started | Aura is an oracle; do not copy register writes blindly. |
+| J3-075 | Evaluate controlled Aura/Mu/Glass oracle boot for comparison evidence | explicit owner approval | not started | Separate evidence experiment; not an OpenBoot install shortcut. |
+| J3-076 | Design mode-dependent ACPI publication for vGIC/native-AIC modes | J3-027, J3-072 | not started | Mu demonstrates conditional CSRT/GICv2m/MADT behavior. |

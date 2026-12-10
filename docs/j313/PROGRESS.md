@@ -44,6 +44,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 | Windows boot drivers | research | Aurora/Glass are references; no OpenBoot J313 drivers yet. |
 | Firmware extraction | research | Needs J313 SPI/BCM4378 inventory, not M5 N1 assumptions. |
 | Windows ISO | host-tested | Final ISO exists and passed metadata/content verification; bootability not yet tested. |
+| Aurora Windows-boot evidence | research | Exact J313 Aura/Mu/Glass Windows-boot evidence exists; OpenBoot must audit native-AIC/vGIC and 28000 kernel compatibility before using it. |
 
 ## Immediate next actions
 
@@ -56,6 +57,7 @@ Fresh sessions must read `AI-HANDOFF.md` first. OpenBoot/installer architecture 
 4. Fix the macOS host `wc -l` whitespace portability bug in the no-write checker after safety review.
 5. Decide the first debug-transport experiment (`J3-010`).
 6. Design the smallest no-write diagnostic boot image (`J3-017`).
+7. Audit the new Aurora J313 native-AIC/SW-vEL2 evidence and test 28000.3779 kernel compatibility before Windows handoff (`AURORA-WINDOWS-BRINGUP.md`).
 
 ## Decisions recorded
 
