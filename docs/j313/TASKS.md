@@ -70,6 +70,7 @@ Do not silently change the meaning of an ID. If a task is replaced, mark it supe
 | J3-039 | Implement stub population/validation | J3-038 | not started | System/Data/Preboot/Recovery and owner metadata. |
 | J3-040 | Document and rehearse paired-1TR enrollment procedure | J3-039 | not started | Includes rollback/default restoration. |
 | J3-041 | Hardware-test no-write object enrollment | J3-017, J3-040, explicit approval | not started | Boot-policy operation; pre-register experiment. |
+| J3-067 | Measure exact 27.2 `26B123` temporary staging requirement | J3-035 | research | Must be planner-derived; do not hardcode examples from other macOS versions. |
 
 ## M6 — write window and release object
 

@@ -25,7 +25,7 @@ Before planning mutation:
 
 1. complete backup;
 2. Windows 11 ARM64 ISO, not x64;
-3. enough free space for the 6 GiB startup stub plus the chosen Windows area;
+3. enough free space for temporary macOS staging, the 6.0 GB-decimal (about 5.6 GiB) startup stub, and the chosen Windows area;
 4. installation USB media and preferably external input fallback;
 5. exact live disk/APFS inventory;
 6. recorded macOS, boot firmware and Recovery versions;
@@ -33,7 +33,7 @@ Before planning mutation:
 
 The ISO must be verified before use. Minimum expected contents include ARM64 boot firmware such as `EFI/BOOT/BOOTAA64.EFI` and install images such as `sources/boot.wim` and `sources/install.wim`. Do not guess from the file name.
 
-The initial host inspection found about 53 GiB free. That is not enough for a comfortable internal Windows installation plus the startup stub. Treat free space as a current blocker until remeasured.
+The initial host inspection found only about 53 GB free, with the exact unit and measurement source still to be rechecked. That is not enough for a comfortable internal Windows installation once temporary staging and the startup stub are included. Treat free space as a current blocker until remeasured with one unit convention.
 
 ## Why the macOS stub exists
 
@@ -50,9 +50,11 @@ For J313 on macOS 27.2 or later, Aurora selects:
 - restore version: macOS 27.2;
 - build: `26B123`;
 - image: `UniversalMac_27.2_26B123_Restore.ipsw`;
-- restore-image size: `25,595,669,503` bytes;
+- restore-image source size: `25,595,669,503` bytes (25.6 GB decimal, about 23.8 GiB);
 - manifest SHA-256: `0fbfae04175cde81ef36d273aa280d39ffe5a54eacba8494b45a59daca462510`;
-- synthesized stub allocation: `5,999,951,872` bytes.
+- synthesized stub allocation: `5,999,951,872` bytes (6.0 GB decimal, about 5.6 GiB).
+
+The restore-image source size is neither permanent storage use nor proof that the whole image must be downloaded. Aurora reads selected members with authenticated range reads. Temporary staging space is still required on the macOS volume for cached ranges, encrypted-member decoding and headroom. The exact requirement for the 27.2 `26B123` image must be calculated by the planner before any disk mutation; examples in Aurora documentation for other macOS versions are not evidence for this image.
 
 The host was reported as macOS 27.3 build 26C60, so it is expected to use this newer path, subject to boot-firmware and Recovery-version verification.
 
@@ -91,10 +93,10 @@ Conceptual Windows partitions:
 |---|---|---|
 | ESP | Windows Boot Manager and UEFI boot files | FAT32; inside measured write window. |
 | MSR | Windows reserved partition | Required by normal Windows GPT layout. |
-| Basic Data | Windows OS NTFS | User-selected size; 64 GiB is only a floor, not a recommendation. |
+| Basic Data | Windows OS NTFS | User-selected size. Microsoft requires a 64 GB-or-larger storage device, which is not the same as a mandatory 64 GB partition; 64 GB or more is the practical recommendation, while smaller sizes are experimental and update-fragile. |
 | WinRE | Windows Recovery Environment | Correct GPT type/attributes still need capture/evidence. |
 
-OpenBoot's host tripwire uses synthetic sizes of ESP 260 MiB, MSR 16 MiB, Windows 40 GiB and WinRE 1 GiB. Those are test numbers, not a production sizing recommendation.
+OpenBoot's host tripwire uses synthetic sizes of ESP 260 MiB, MSR 16 MiB, Windows 40 GiB and WinRE 1 GiB. Those are test numbers, not a production sizing recommendation. A 40 GiB Windows partition may be useful only as a constrained bring-up experiment; it is not evidence that updates, drivers, page/hibernation files or normal applications will fit.
 
 ## Install slot and write-window model
 

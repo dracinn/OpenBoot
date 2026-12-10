@@ -10,7 +10,7 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 - Board/SoC target: `j313` / `T8103`.
 - Memory: 8 GiB.
 - Observed macOS: 27.3 build 26C60.
-- Initially observed free space: about 53 GiB, currently treated as insufficient until remeasured.
+- Initially observed free space: about 53 GB, with the exact unit and measurement source uncertain; currently treated as insufficient until remeasured.
 - Windows ARM64 ISO: not yet supplied/verified in this workflow.
 
 ## Current state
@@ -43,16 +43,16 @@ Status legend: `not started`, `research`, `in progress`, `blocked`, `host-tested
 
 ## Immediate next actions
 
-1. Finish reviewing and publishing this documentation branch.
-2. Research candidate raw-ADT capture methods and record the evidence needed for each (`J3-001`).
-3. Capture exact host boot firmware, Recovery and disk inventory without mutating anything (`J3-006`).
+1. Research candidate raw-ADT capture methods and record the evidence needed for each (`J3-001`).
+2. Capture exact host boot firmware, Recovery and disk inventory without mutating anything (`J3-006`).
+3. Measure the exact macOS 27.2 `26B123` staging requirement without mutating the disk (`J3-067`).
 4. Decide the first debug-transport experiment (`J3-010`).
 5. Design the smallest no-write diagnostic boot image (`J3-017`).
 
 ## Decisions recorded
 
 - The current target is Windows on internal NVMe.
-- The macOS bootstrap should follow Aurora's synthesized 6 GiB macOS 27.2 `26B123` stub model rather than `asr` replication.
+- The macOS bootstrap should follow Aurora's synthesized 6.0 GB-decimal (about 5.6 GiB) macOS 27.2 `26B123` stub model rather than `asr` replication.
 - The main macOS installation's boot policy must not be weakened.
 - Initial object-format hypothesis is OpenBoot's existing raw-object path; Mach-O wrapping is an open comparison, not a decision.
 - Writes remain forbidden until read-only storage and window-refusal evidence exist.

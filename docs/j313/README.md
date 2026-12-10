@@ -26,7 +26,7 @@ Final geometry must be derived from the live GPT; this is conceptual only:
 ```text
 existing Apple iBootSystemContainer / Recovery structures
 existing macOS APFS physical store, shrunk
-new OpenBoot startup stub APFS physical store, about 6 GiB
+new OpenBoot startup stub APFS physical store, 6.0 GB decimal (about 5.6 GiB)
 contiguous Windows area:
   EFI System Partition
   Microsoft Reserved Partition
@@ -94,7 +94,7 @@ Post-install:
 - Mu has a J313 platform package and device tree, but its feature table explicitly has all Windows feature work off for J313; building is the floor, not hardware support.
 - Aurora's Windows path is an experimental launcher, not a consumer installer, and its baseline often disables USB.
 - Internal Windows needs a write-capable release object eventually, but only after read-only storage and window-refusal evidence.
-- The host initially had only about 53 GiB free. A 6 GiB stub plus a Windows installation requires more free space; do not plan mutation until space is confirmed.
+- The host initially had only about 53 GB free, with the exact unit and measurement source still to be rechecked. Temporary staging, the startup stub and a Windows installation together require more free space; do not plan mutation until space is confirmed.
 
 ## Definition of “supported” for this fork
 
