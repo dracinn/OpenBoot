@@ -239,3 +239,10 @@ check is worse than the failure.
   it on its own.
 - The pull request says what was tested, on which hardware, and whether AI
   assistance was significant. See `docs-src/contributing/ai-assisted.md`.
+
+## Fork-local J313 bring-up workspace
+
+This fork carries persistent J313/T8103 bring-up documentation under
+`docs/j313/`. Before working on that device, read `docs/j313/AGENTS.md`,
+`docs/j313/PROGRESS.md` and `docs/j313/FINDINGS.md`, and keep them current.
+They are fork-local handoff notes; the rules above still win.
